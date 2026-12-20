@@ -144,26 +144,79 @@ function render() {
   }
   if (!audio.paused && !audio.ended) raf = requestAnimationFrame(render);
 }
-startBtn.addEventListener('click', async () => {
+let playing = false;
+let starting = false;
+
+function showPlayingUI() {
+  playing = true;
+  startBtn.textContent = '♫ Musik sedang diputar';
+  startBtn.disabled = true;
+  startBtn.style.opacity = '.75';
+  cancelAnimationFrame(raf);
+  render();
+}
+
+// Dipanggil saat halaman dibuka (autoplay) atau setelah pengguna mengetuk layar/tombol.
+async function startPlayback(fromUserGesture) {
+  if (playing || starting) return;
+  starting = true;
+  if (fromUserGesture) {
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch(e) { /* Fullscreen dapat ditolak oleh pengaturan browser. */ }
+  }
   try {
-    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
-    }
-  } catch(e) { /* Fullscreen dapat ditolak oleh pengaturan browser. */ }
-  try {
-    if (audio.currentTime === 0) audio.currentTime = 0;
+    audio.muted = false;
     await audio.play();
-    startBtn.textContent = '♫ Musik sedang diputar';
-    startBtn.disabled = true;
-    startBtn.style.opacity = '.75';
-    cancelAnimationFrame(raf);
-    render();
+    starting = false;
+    showPlayingUI();
   } catch(e) {
+    starting = false;
+    if (!fromUserGesture) {
+      // Browser memblokir autoplay bersuara: mulai tanpa suara lalu nyalakan suara pada ketukan pertama.
+      try {
+        audio.muted = true;
+        await audio.play();
+        showPlayingUI();
+        document.querySelector('.hint').textContent = 'Ketuk layar satu kali untuk mengaktifkan suara musik.';
+      } catch(err) { /* Diam: pengguna tetap bisa menekan tombol. */ }
+      armGesture();
+      return;
+    }
     startBtn.disabled = false;
     startBtn.textContent = '▶ Coba putar kembali';
     timeEl.textContent = 'Browser belum mengizinkan pemutaran. Tekan tombol sekali lagi.';
   }
-});
+}
+
+function onFirstGesture() {
+  disarmGesture();
+  if (playing && audio.muted) {
+    audio.muted = false;
+    document.querySelector('.hint').textContent = 'Tekan tombol untuk memulai musik dan tampilan layar penuh.';
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    } catch(e) {}
+    return;
+  }
+  startPlayback(true);
+}
+const gestureEvents = ['pointerdown', 'keydown', 'touchstart'];
+function armGesture() {
+  gestureEvents.forEach(ev => document.addEventListener(ev, onFirstGesture, { once: true, passive: true }));
+}
+function disarmGesture() {
+  gestureEvents.forEach(ev => document.removeEventListener(ev, onFirstGesture));
+}
+
+startBtn.addEventListener('click', () => startPlayback(true));
+
+// Autoplay saat link dibuka.
+startPlayback(false);
 audio.addEventListener('pause', () => cancelAnimationFrame(raf));
 audio.addEventListener('ended', () => {
   cancelAnimationFrame(raf);
