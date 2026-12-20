@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251e">
+<title>Kenangan Keluarga Mama Mohammad Aspar</title>
+<style>
+:root { color-scheme:dark; --pink:#ff4f9a; --gold:#ffe08a; }
+* { box-sizing:border-box; }
+html,body { margin:0; min-height:100%; font-family:Georgia,'Times New Roman',serif; background:#101a16; color:#fff; }
+body { min-height:100vh; }
+.stage { min-height:100vh; display:grid; grid-template-columns:minmax(260px, .92fr) minmax(320px,1.08fr); gap:clamp(18px,3vw,42px); align-items:center; padding:clamp(16px,3vw,42px); background:radial-gradient(circle at 80% 10%,#46304a 0,transparent 36%),linear-gradient(135deg,#10251e,#22162a); }
+.photo-wrap { display:flex; justify-content:center; align-items:center; min-width:0; }
+.photo { display:block; width:min(100%,680px); max-height:88vh; object-fit:contain; border-radius:22px; box-shadow:0 18px 70px #0009; border:2px solid #ffffff35; }
+.panel { min-width:0; max-width:760px; width:100%; margin:auto; text-align:center; }
+.eyebrow { color:#ffd5e5; letter-spacing:.18em; text-transform:uppercase; font:600 .76rem/1.4 system-ui,sans-serif; }
+h1 { margin:.3em 0 .15em; color:#fff0f6; font-size:clamp(2rem,4vw,4rem); line-height:1.05; text-shadow:0 4px 18px #ff4f9a55; }
+.subtitle { color:#ffe08a; font:600 1rem system-ui,sans-serif; }
+#start { margin:24px auto 12px; border:0; border-radius:999px; padding:15px 28px; color:#fff; background:linear-gradient(135deg,#e90069,#ff65a7); font:700 1rem system-ui,sans-serif; box-shadow:0 8px 25px #ed176b55; cursor:pointer; }
+#start:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+.hint { color:#d8cbd3; font: .85rem/1.5 system-ui,sans-serif; }
+.lyrics-box { margin:22px auto 0; padding:clamp(16px,2.5vw,28px); border:1px solid #ffffff2c; border-radius:20px; background:#090e0d9c; box-shadow:0 10px 35px #0005; }
+.lyrics-title { color:#ffd2e3; font:600 .8rem system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-bottom:12px; }
+#lyrics { min-height:230px; max-height:48vh; overflow:auto; padding:4px 8px; font-size:clamp(1.05rem,1.7vw,1.45rem); line-height:1.85; scroll-behavior:smooth; }
+.line { display:block; min-height:1.85em; }
+.word { display:inline-block; margin:0 .13em; color:#817b82; opacity:.23; transition:color .22s ease,opacity .22s ease,text-shadow .22s ease,transform .22s ease; }
+.word.shown { color:#f7d8e7; opacity:1; }
+.word.active { color:var(--gold); text-shadow:0 0 14px #ffc94f99; transform:scale(1.06); }
+.word.punct { margin-left:0; }
+.progress { height:4px; border-radius:10px; background:#ffffff22; margin-top:15px; overflow:hidden; }
+#bar { height:100%; width:0; background:linear-gradient(90deg,#ff4f9a,#ffe08a); }
+.time { margin-top:8px; color:#cbbfc7; font: .78rem system-ui,sans-serif; }
+audio { display:none; }
+footer { margin-top:18px; color:#bfb2bc; font: .75rem system-ui,sans-serif; }
+@media(max-width:800px) {
+ .stage { grid-template-columns:1fr; gap:18px; padding:14px; }
+ .photo { width:min(100%,520px); max-height:58vh; }
+ .panel { max-width:650px; }
+ #lyrics { max-height:42vh; min-height:190px; }
+}
+@media(orientation:landscape) and (max-height:650px) {
+ .stage { grid-template-columns:.8fr 1.2fr; }
+ .photo { max-height:92vh; }
+ #lyrics { max-height:52vh; }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="photo-wrap"><img class="photo" src="foto-hari-ibu.webp" alt="Kenangan Hari Ibu bersama keluarga"></div>
+  <section class="panel">
+    <div class="eyebrow">Sebuah persembahan penuh cinta</div>
+    <h1>Untuk Keluarga Tercinta</h1>
+    <div class="subtitle">Keluarga Mama Mohammad Aspar</div>
+    <button id="start" type="button">▶ Putar Kenangan & Layar Penuh</button>
+    <div class="hint">Tekan tombol untuk memulai musik dan tampilan layar penuh.</div>
+    <div class="lyrics-box">
+      <div class="lyrics-title">Puisi untuk keluarga</div>
+      <div id="lyrics" aria-live="off"></div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="time" id="time">Puisi dimulai pada 02:17</div>
+    </div>
+    <footer>Dengan cinta, untuk keluarga yang selalu menjadi tempat pulang.</footer>
+  </section>
+</main>
+<audio id="music" src="Rumah Terindah.mp3" preload="auto"></audio>
+<script>
+const poem = "Keluarga...\nApa sebenarnya arti sebuah keluarga?\nBukan sekadar orang-orang\nyang tinggal di bawah satu atap.\nBukan pula sekadar nama\nyang tertulis dalam sebuah kartu keluarga.\nKeluarga adalah tempat\ndi mana kita boleh menjadi diri sendiri.\nTempat kita diterima,\nmeskipun memiliki banyak kekurangan.\n\nMama...\nDi balik senyummu,\nmungkin ada banyak cerita yang tak pernah terucapkan.\nAda lelah yang disembunyikan,\nada kekhawatiran yang dipendam,\ndan ada doa yang selalu dipanjatkan\ndemi kebahagiaan orang-orang tercinta.\nSebab cinta seorang ibu\ntidak selalu hadir melalui kata-kata,\ntetapi melalui perhatian,\nkesabaran,\ndan pengorbanan yang tak terhitung jumlahnya.\n\nKeluarga Mama Mohammad Aspar...\nSemoga rumah ini selalu dipenuhi kehangatan.\nKetika ada yang bersedih,\nsemoga ada tangan yang menguatkan.\nKetika ada yang terjatuh,\nsemoga ada hati yang mengingatkan.\nKetika kebahagiaan datang,\nsemoga semua bisa merayakannya bersama.\n\nIngatlah...\nKita tidak harus memiliki kehidupan yang sempurna\nuntuk menjadi keluarga yang bahagia.\nKita hanya perlu saling menghargai,\nsaling memaafkan,\nsaling menjaga,\ndan tidak berhenti mendoakan satu sama lain.\n\nYa Allah...\nJagalah keluarga ini.\nBerikan kesehatan,\npanjangkan usia dalam keberkahan,\nlapangkan rezeki,dan satukan hati mereka dalam kebaikan.\n\nKarena pada akhirnya...\nBukan seberapa besar rumah yang kita miliki,\nbukan seberapa banyak harta yang kita kumpulkan.\nTetapi seberapa besar cinta\nyang tumbuh di dalam keluarga.\n\nKeluarga Mama Mohammad Aspar...\nSemoga hari ini menjadi kenangan,\nhari esok menjadi harapan,\ndan setiap langkah menjadi perjalanan\nyang selalu dipenuhi keberkahan.\nSebab keluarga bukan hanya tempat untuk pulang.\nKeluarga adalah alasan\nmengapa kita selalu ingin kembali.";
+const startAt = 137; // 02:17
+const endAt = 247;   // 04:07
+const audio = document.getElementById('music');
+const lyricsEl = document.getElementById('lyrics');
+const bar = document.getElementById('bar');
+const timeEl = document.getElementById('time');
+const startBtn = document.getElementById('start');
+let words = [];
+let raf = 0;
+
+function buildLyrics() {
+  const lines = poem.split('\n');
+  const tokens = [];
+  lines.forEach((line) => {
+    const row = document.createElement('span');
+    row.className = 'line';
+    if (!line.trim()) {
+      row.innerHTML = '&nbsp;';
+    } else {
+      const parts = line.match(/\S+/g) || [];
+      parts.forEach((part) => {
+        const span = document.createElement('span');
+        span.className = 'word';
+        span.textContent = part;
+        row.appendChild(span);
+        tokens.push(span);
+      });
+    }
+    lyricsEl.appendChild(row);
+  });
+  words = tokens;
+}
+buildLyrics();
+
+// Pembagian waktu berbobot jumlah karakter agar kalimat panjang mendapat durasi sedikit lebih lama.
+const weights = words.map(w => Math.max(1, w.textContent.replace(/[^\p{L}\p{N}]/gu,'').length) + (/[,.!?…]$/.test(w.textContent) ? 2.2 : 0));
+const totalWeight = weights.reduce((a,b)=>a+b,0);
+let cumulative = 0;
+const schedule = weights.map(w => {
+  const t = startAt + (cumulative / totalWeight) * (endAt-startAt);
+  cumulative += w;
+  return t;
+});
+
+function formatTime(sec) {
+  const m = Math.floor(sec/60).toString().padStart(2,'0');
+  const s = Math.floor(sec%60).toString().padStart(2,'0');
+  return `${m}:${s}`;
+}
+function render() {
+  const t = audio.currentTime;
+  if (t < startAt) {
+    timeEl.textContent = `Puisi dimulai pada 02:17 · Musik ${formatTime(t)}`;
+    bar.style.width = '0%';
+    words.forEach(w => w.classList.remove('shown','active'));
+  } else if (t <= endAt) {
+    let active = 0;
+    while (active+1 < schedule.length && schedule[active+1] <= t) active++;
+    words.forEach((w,i) => {
+      w.classList.toggle('shown', schedule[i] <= t);
+      w.classList.toggle('active', i === active && schedule[i] <= t);
+    });
+    const pct = ((t-startAt)/(endAt-startAt))*100;
+    bar.style.width = `${Math.min(100,pct)}%`;
+    timeEl.textContent = `Puisi · ${formatTime(t)} / 04:07`;
+    if (words[active]) {
+      const r = words[active].getBoundingClientRect();
+      const box = lyricsEl.getBoundingClientRect();
+      if (r.bottom > box.bottom-35 || r.top < box.top+20) words[active].scrollIntoView({block:'center',behavior:'smooth'});
+    }
+  } else {
+    words.forEach(w => { w.classList.add('shown'); w.classList.remove('active'); });
+    bar.style.width = '100%';
+    timeEl.textContent = `Puisi selesai · ${formatTime(t)}`;
+  }
+  if (!audio.paused && !audio.ended) raf = requestAnimationFrame(render);
+}
+startBtn.addEventListener('click', async () => {
+  try {
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    }
+  } catch(e) { /* Fullscreen dapat ditolak oleh pengaturan browser. */ }
+  try {
+    if (audio.currentTime === 0) audio.currentTime = 0;
+    await audio.play();
+    startBtn.textContent = '♫ Musik sedang diputar';
+    startBtn.disabled = true;
+    startBtn.style.opacity = '.75';
+    cancelAnimationFrame(raf);
+    render();
+  } catch(e) {
+    startBtn.disabled = false;
+    startBtn.textContent = '▶ Coba putar kembali';
+    timeEl.textContent = 'Browser belum mengizinkan pemutaran. Tekan tombol sekali lagi.';
+  }
+});
+audio.addEventListener('pause', () => cancelAnimationFrame(raf));
+audio.addEventListener('ended', () => {
+  cancelAnimationFrame(raf);
+  words.forEach(w => { w.classList.add('shown'); w.classList.remove('active'); });
+  bar.style.width = '100%';
+});
+</script>
+</body>
+</html>
